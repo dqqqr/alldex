@@ -1,0 +1,8 @@
+files/avatars/*
+!files/avatars/.gitkeep
+storage/mail-outbox/*
+!storage/mail-outbox/.gitkeep
+assets/tailwind/tailwindcss.exe
+node_modules/
+.vscode/
+Thumbs.db
