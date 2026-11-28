@@ -80,6 +80,13 @@ $stmt = mysqli_prepare($conn, "UPDATE loans SET account_id = ?, amount = ?, teno
 mysqli_stmt_bind_param($stmt, "isisii", $accountId, $amount, $tenor, $purpose, $id, $user["id"]);
 mysqli_stmt_execute($stmt);
 
+// 0 rows changed = the loan was reviewed between the check above and this update
+if(mysqli_stmt_affected_rows($stmt) !== 1){
+    $_SESSION["error"] = "Loan application was not found or has already been reviewed.";
+    header("Location: /customer/loans.php");
+    exit;
+}
+
 $_SESSION["success"] = "Your loan application has been updated.";
 header("Location: /customer/loans.php");
 exit;

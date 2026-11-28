@@ -56,6 +56,13 @@ $stmt = mysqli_prepare($conn, "UPDATE accounts SET status = 'closed', closed_at 
 mysqli_stmt_bind_param($stmt, "i", $id);
 mysqli_stmt_execute($stmt);
 
+// 0 rows changed = money came in or someone else closed it first
+if(mysqli_stmt_affected_rows($stmt) !== 1){
+    $_SESSION["error"] = "Account " . $account["account_number"] . " could not be closed. Check that the balance is still Rp 0 and try again.";
+    header("Location: /teller/accounts.php");
+    exit;
+}
+
 $_SESSION["success"] = "Account " . $account["account_number"] . " has been closed.";
 header("Location: /teller/accounts.php");
 exit;
