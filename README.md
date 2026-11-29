@@ -21,18 +21,6 @@ Native PHP 8 + MySQL (mysqli prepared statements), Tailwind CSS and Font Awesome
 | Customer | budi.santoso@gmail.com | Nasabah@123 | 482915 |
 | Customer | siti.rahma@gmail.com | Nasabah@123 | 730264 |
 
-## How to run (XAMPP)
-
-1. Start MySQL in XAMPP.
-2. phpMyAdmin > Import > choose `database/alldex.sql` > Import.
-3. Open a terminal in this folder and run:
-   ```
-   C:\xampp\php\php.exe -S localhost:8000 router.php
-   ```
-4. Open http://localhost:8000
-
-The database login is written in every file as `mysqli_connect("localhost", "root", "", "alldex")`, the same as the quiz project.
-
 ## Forgot password e-mail
 
 By default the reset e-mail is saved as an HTML file in `storage/mail-outbox/`. Open the newest file and click the link.
