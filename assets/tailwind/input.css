@@ -5,10 +5,8 @@
 @source not "../../storage";
 
 @theme {
-  /* Font Family Override */
   --font-sans: 'Inter', sans-serif;
 
-  /* Custom Color Palette (amber + charcoal) */
   --color-brand-50: #fff8e6;
   --color-brand-100: #feecc0;
   --color-brand-500: #ffbc25;
@@ -21,7 +19,6 @@
   --color-ink-900: #2a2a2a;
   --color-ink-950: #1f1f1f;
 
-  /* Keyframes & Animations */
   --animate-fade-in: fade-in 0.3s ease-in-out forwards;
   --animate-spin-fast: spin 0.6s linear infinite;
 
@@ -37,7 +34,6 @@
   }
 }
 
-/* Moved here from the inline <style> tag, because the Content-Security-Policy blocks inline styles */
 @layer components {
   .glass-card {
     background: rgba(255, 255, 255, 0.95);

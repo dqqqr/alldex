@@ -1,7 +1,5 @@
 <?php
 
-// Submit a loan application. It stays pending until a teller reviews it.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",

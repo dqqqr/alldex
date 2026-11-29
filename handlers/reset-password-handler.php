@@ -1,7 +1,5 @@
 <?php
 
-// Save the new password if the reset token is valid, not expired and not used yet.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",
@@ -65,7 +63,6 @@ if(!$reset){
     exit;
 }
 
-// Mark the token as used first, so it cannot be used twice
 $stmt = mysqli_prepare($conn, "UPDATE password_resets SET used_at = NOW() WHERE id = ? AND used_at IS NULL");
 mysqli_stmt_bind_param($stmt, "i", $reset["id"]);
 mysqli_stmt_execute($stmt);

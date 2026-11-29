@@ -12,7 +12,6 @@ if(!$conn){
     die("Database Error");
 }
 
-// Guest can only see active savings products
 $result = mysqli_query($conn, "SELECT name, description, interest_rate, min_balance, monthly_fee FROM products WHERE is_active = 1 ORDER BY id");
 $products = mysqli_fetch_all($result, MYSQLI_ASSOC);
 ?>

@@ -1,7 +1,5 @@
 <?php
 
-// Transfer money. Checks: amount, PIN (3 wrong = blocked 15 minutes), account owner, balance. Uses a DB transaction + FOR UPDATE so the same balance cannot be spent twice.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",
@@ -47,7 +45,6 @@ if(!preg_match("/^[0-9]{10}$/", $toAccountNumber)){
     exit;
 }
 
-// Digits only: no minus, no decimal, no 1e9
 if(!preg_match("/^[1-9][0-9]{0,11}$/", $amount) || $amount < 10000 || $amount > 50000000){
     $_SESSION["error"] = "Amount must be a whole number between Rp 10.000 and Rp 50.000.000.";
     header("Location: /customer/transfer.php");
@@ -60,7 +57,6 @@ if(mb_strlen($description) > 100){
     exit;
 }
 
-// ---- PIN check ----
 $stmt = mysqli_prepare($conn, "SELECT pin_hash, failed_pin_attempts, (pin_locked_until IS NOT NULL AND pin_locked_until > NOW()) AS is_locked FROM users WHERE id = ?");
 mysqli_stmt_bind_param($stmt, "i", $user["id"]);
 mysqli_stmt_execute($stmt);
@@ -102,10 +98,8 @@ $stmt = mysqli_prepare($conn, "UPDATE users SET failed_pin_attempts = 0 WHERE id
 mysqli_stmt_bind_param($stmt, "i", $user["id"]);
 mysqli_stmt_execute($stmt);
 
-// ---- Money movement ----
 mysqli_begin_transaction($conn);
 
-// Lock the source account. "user_id = ?" makes sure it belongs to the logged in customer.
 $stmt = mysqli_prepare($conn, "SELECT a.id, a.account_number, a.status, p.min_balance FROM accounts a JOIN products p ON p.id = a.product_id WHERE a.id = ? AND a.user_id = ? FOR UPDATE");
 mysqli_stmt_bind_param($stmt, "ii", $fromAccountId, $user["id"]);
 mysqli_stmt_execute($stmt);
@@ -157,7 +151,6 @@ if($target["status"] !== "active" || $target["owner_status"] !== "active"){
     exit;
 }
 
-// Daily limit Rp 100.000.000 per account
 $stmt = mysqli_prepare($conn, "SELECT COALESCE(SUM(amount), 0) AS total FROM transactions WHERE from_account_id = ? AND type = 'transfer' AND created_at >= CURDATE()");
 mysqli_stmt_bind_param($stmt, "i", $source["id"]);
 mysqli_stmt_execute($stmt);
@@ -170,7 +163,6 @@ if($todayTotal + $amount > 100000000){
     exit;
 }
 
-// The balance check is inside the UPDATE: if the balance is not enough, no row is changed
 $stmt = mysqli_prepare($conn, "UPDATE accounts SET balance = balance - ?, updated_at = CURRENT_TIMESTAMP WHERE id = ? AND balance - ? >= ?");
 mysqli_stmt_bind_param($stmt, "siss", $amount, $source["id"], $amount, $source["min_balance"]);
 mysqli_stmt_execute($stmt);

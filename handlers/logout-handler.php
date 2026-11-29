@@ -1,7 +1,5 @@
 <?php
 
-// Log the user out (POST + CSRF token, so other websites cannot log the user out).
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",

@@ -1,7 +1,5 @@
 <?php
 
-// Admin edits a savings product.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",

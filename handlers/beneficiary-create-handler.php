@@ -1,7 +1,5 @@
 <?php
 
-// Save a transfer recipient for the logged in customer.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",

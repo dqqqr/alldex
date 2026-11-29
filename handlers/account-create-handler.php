@@ -1,7 +1,5 @@
 <?php
 
-// Teller opens a new account for an existing customer, with an optional first cash deposit.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",

@@ -27,7 +27,6 @@ if(!$conn){
 
 $id = (int) ($_GET["id"] ?? 0);
 
-// Only the owner's pending application can be edited
 $stmt = mysqli_prepare($conn, "SELECT id, account_id, amount, tenor_months, purpose FROM loans WHERE id = ? AND user_id = ? AND status = 'pending'");
 mysqli_stmt_bind_param($stmt, "ii", $id, $user["id"]);
 mysqli_stmt_execute($stmt);

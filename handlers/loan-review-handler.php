@@ -1,7 +1,5 @@
 <?php
 
-// Teller approves or rejects a pending loan. Approve = the money goes to the customer's account.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",
@@ -50,7 +48,6 @@ if(mb_strlen($note) < 3 || mb_strlen($note) > 255){
 
 mysqli_begin_transaction($conn);
 
-// FOR UPDATE: the same loan can never be approved (and paid) twice
 $stmt = mysqli_prepare($conn, "SELECT l.id, l.user_id, l.account_id, l.amount, u.full_name FROM loans l JOIN users u ON u.id = l.user_id WHERE l.id = ? AND l.status = 'pending' FOR UPDATE");
 mysqli_stmt_bind_param($stmt, "i", $id);
 mysqli_stmt_execute($stmt);

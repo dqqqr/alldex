@@ -1,7 +1,5 @@
 <?php
 
-// Check e-mail + password, lock the account for 15 minutes after 5 wrong passwords.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",
@@ -46,7 +44,6 @@ mysqli_stmt_bind_param($stmt, "s", $email);
 mysqli_stmt_execute($stmt);
 $user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 
-// Same error message for unknown e-mail and wrong password
 if(!$user){
     $details = "Unknown e-mail: " . $email;
     $stmt = mysqli_prepare($conn, "INSERT INTO audit_logs (user_id, action, details, ip_address) VALUES (NULL, 'login_failed', ?, ?)");
@@ -112,11 +109,9 @@ $stmt = mysqli_prepare($conn, "INSERT INTO audit_logs (user_id, action, ip_addre
 mysqli_stmt_bind_param($stmt, "is", $user["id"], $ip);
 mysqli_stmt_execute($stmt);
 
-// New session ID after login to prevent session fixation
 session_regenerate_id(true);
 $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
 
-// Password and PIN hash are not needed in the session
 unset($user["password"], $user["pin_hash"], $user["is_locked"]);
 $_SESSION["user"] = $user;
 

@@ -1,7 +1,5 @@
 <?php
 
-// Admin edits a user. Admin cannot edit themselves, and a customer can never become staff.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",
@@ -55,7 +53,6 @@ if(!$target){
     exit;
 }
 
-// Customer role cannot be changed from the form
 if($target["role"] === "customer"){
     $role = "customer";
 } elseif(!in_array($role, ["teller", "admin"], true)){
@@ -86,7 +83,6 @@ $stmt = mysqli_prepare($conn, "UPDATE users SET full_name = ?, phone_number = ?,
 mysqli_stmt_bind_param($stmt, "ssssi", $name, $phone, $role, $status, $id);
 mysqli_stmt_execute($stmt);
 
-// Status active also removes the temporary login lock
 if($status === "active"){
     $stmt = mysqli_prepare($conn, "UPDATE users SET failed_login_attempts = 0, locked_until = NULL WHERE id = ?");
     mysqli_stmt_bind_param($stmt, "i", $id);

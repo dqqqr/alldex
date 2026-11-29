@@ -1,7 +1,5 @@
 <?php
 
-// Change transaction PIN (customer only). The account password is required.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",

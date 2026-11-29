@@ -1,7 +1,5 @@
-# Apache (XAMPP) security rules
 Options -Indexes
 
-# Block direct access to internal folders and files
 RedirectMatch 404 ^/(storage|database|libs)(/|$)
 RedirectMatch 404 /\.(git|env|htaccess)
 RedirectMatch 404 \.(sql|md|log|bak)$

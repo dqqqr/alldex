@@ -165,7 +165,6 @@ unset($_SESSION["old"]);
 
 <div class="grid gap-6 lg:grid-cols-3">
 
-    <!-- Change photo -->
     <div class="card p-6">
         <h3 class="font-bold text-slate-800">Profile Photo</h3>
         <p class="text-xs text-slate-500 mt-0.5">JPG or PNG, max 2 MB</p>
@@ -196,7 +195,6 @@ unset($_SESSION["old"]);
 
     <div class="lg:col-span-2 space-y-6">
 
-        <!-- Update profile -->
         <div class="card p-6">
             <h3 class="font-bold text-slate-800">Personal Information</h3>
             <p class="text-xs text-slate-500 mt-0.5">Your e-mail is used to sign in. Contact the bank to change it.</p>
@@ -225,7 +223,6 @@ unset($_SESSION["old"]);
             </form>
         </div>
 
-        <!-- Change password -->
         <div class="card p-6">
             <h3 class="font-bold text-slate-800">Change Password</h3>
             <form method="POST" action="/handlers/change-password-handler.php" class="mt-5 grid gap-4 sm:grid-cols-3">
@@ -250,7 +247,6 @@ unset($_SESSION["old"]);
         </div>
 
         <?php if($user["role"] === "customer"): ?>
-        <!-- Change PIN -->
         <div class="card p-6">
             <h3 class="font-bold text-slate-800">Change Transaction PIN</h3>
             <form method="POST" action="/handlers/change-pin-handler.php" class="mt-5 grid gap-4 sm:grid-cols-3">

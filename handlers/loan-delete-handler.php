@@ -1,7 +1,5 @@
 <?php
 
-// Cancel (delete) a pending loan application of the logged in customer.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",

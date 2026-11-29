@@ -41,7 +41,6 @@ if(!$product){
     exit;
 }
 
-// Show what the admin typed if the last save failed
 $product = array_merge($product, $old);
 ?>
 <!DOCTYPE html>

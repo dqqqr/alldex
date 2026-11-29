@@ -27,7 +27,6 @@ if(!$conn){
 
 $id = (int) ($_GET["id"] ?? 0);
 
-// "b.user_id = ?" makes sure the customer can only open their own beneficiary
 $stmt = mysqli_prepare($conn,
     "SELECT b.id, b.nickname, a.account_number, u.full_name
      FROM beneficiaries b JOIN accounts a ON a.id = b.account_id JOIN users u ON u.id = a.user_id
