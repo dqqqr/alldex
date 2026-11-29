@@ -26,9 +26,11 @@ if(!hash_equals($_SESSION["csrf_token"] ?? "", (string) ($_POST["csrf_token"] ??
 
 $user = $_SESSION["user"];
 
-$conn = mysqli_connect("localhost", "root", "", "alldex");
-
-if(!$conn){
+// PHP 8.1+ throws an exception when the connection fails, so catch it instead of checking for false
+try {
+    $conn = mysqli_connect("localhost", "root", "", "alldex");
+} catch (mysqli_sql_exception $ex) {
+    error_log("Database connection failed: " . $ex->getMessage());
     die("Database Error");
 }
 

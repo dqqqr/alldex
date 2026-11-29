@@ -31,7 +31,12 @@ session_unset();
 session_destroy();
 setcookie(session_name(), "", time() - 3600, "/");
 
-session_start();
+// Same options as every other page, so the new session cookie is also HttpOnly + SameSite
+session_start([
+    "cookie_httponly" => true,
+    "cookie_samesite" => "Lax",
+    "use_strict_mode" => true,
+]);
 $_SESSION["success"] = "You have been logged out.";
 
 header("Location: /login.php");
