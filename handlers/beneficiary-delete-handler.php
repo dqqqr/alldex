@@ -1,7 +1,5 @@
 <?php
 
-// Delete a beneficiary that belongs to the logged in customer.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",

@@ -1,7 +1,5 @@
 <?php
 
-// Cash deposit / withdrawal at the teller counter.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",

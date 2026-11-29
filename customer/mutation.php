@@ -51,7 +51,6 @@ if(count($accounts) === 0){
     exit;
 }
 
-// The selected account must be one of the user's own accounts (prevents IDOR)
 $accountId = (int) ($_GET["account_id"] ?? 0);
 $selected = $accounts[0];
 
@@ -70,7 +69,6 @@ if($accountId !== 0){
     }
 }
 
-// Date filter, default last 30 days. Invalid dates fall back to the default.
 $dateFrom = (string) ($_GET["from"] ?? "");
 $dateTo = (string) ($_GET["to"] ?? "");
 

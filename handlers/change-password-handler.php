@@ -1,7 +1,5 @@
 <?php
 
-// Change password. The current password is required.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",

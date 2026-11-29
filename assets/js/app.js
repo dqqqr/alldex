@@ -1,8 +1,5 @@
-// All JavaScript lives in this file (no inline onclick), so the Content-Security-Policy can block inline scripts.
-
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Show / hide password: <button data-toggle-password="input-id">
     document.querySelectorAll("[data-toggle-password]").forEach(function (button) {
         button.addEventListener("click", function () {
             const input = document.getElementById(button.dataset.togglePassword);
@@ -19,7 +16,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // Confirmation before submitting dangerous forms: <form data-confirm="Are you sure?">
     document.querySelectorAll("form[data-confirm]").forEach(function (form) {
         form.addEventListener("submit", function (event) {
             if (!window.confirm(form.dataset.confirm)) {
@@ -28,7 +24,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // Pick a saved beneficiary -> fill the destination account number
     document.querySelectorAll("select[data-fill-target]").forEach(function (select) {
         select.addEventListener("change", function () {
             const target = document.getElementById(select.dataset.fillTarget);
@@ -38,7 +33,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // Prevent double submit on money forms: <form data-once>
     document.querySelectorAll("form[data-once]").forEach(function (form) {
         form.addEventListener("submit", function (event) {
             if (event.defaultPrevented) return;
@@ -49,7 +43,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // Mobile sidebar
     const sidebar = document.getElementById("sidebar");
     const toggle = document.getElementById("sidebar-toggle");
     const backdrop = document.getElementById("sidebar-backdrop");

@@ -1,7 +1,5 @@
 <?php
 
-// Register a new customer and open the first savings account.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",
@@ -89,7 +87,6 @@ if(!preg_match("/^[0-9]{6}$/", $pin)){
     exit;
 }
 
-// PIN like 111111, 123456 or 654321 is too easy to guess
 if(preg_match('/^(\d)\1{5}$/', $pin) || str_contains("0123456789", $pin) || str_contains("9876543210", $pin)){
     $_SESSION["error"] = "Transaction PIN is too easy to guess. Please choose another one.";
     header("Location: /register.php");
@@ -126,7 +123,6 @@ mysqli_stmt_bind_param($stmt, "sssss", $name, $email, $phone, $hashedPassword, $
 mysqli_stmt_execute($stmt);
 $userId = mysqli_insert_id($conn);
 
-// Random 10-digit account number starting with 88
 do {
     $accountNumber = "88" . str_pad((string) random_int(0, 99999999), 8, "0", STR_PAD_LEFT);
     $stmt = mysqli_prepare($conn, "SELECT id FROM accounts WHERE account_number = ?");

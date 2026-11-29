@@ -26,7 +26,6 @@ try {
 $token = (string) ($_GET["token"] ?? "");
 $validToken = false;
 
-// Only the SHA-256 hash of the token is stored in the database
 if(preg_match("/^[a-f0-9]{64}$/", $token)){
     $tokenHash = hash("sha256", $token);
     $stmt = mysqli_prepare($conn, "SELECT id FROM password_resets WHERE token_hash = ? AND used_at IS NULL AND expires_at > NOW()");

@@ -1,7 +1,5 @@
 <?php
 
-// Delete a savings product, only if no account uses it.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",

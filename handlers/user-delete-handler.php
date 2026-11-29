@@ -1,7 +1,5 @@
 <?php
 
-// Delete user = soft delete (status inactive), because transactions still refer to the user.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",
@@ -59,7 +57,6 @@ if($target["balance"] > 0){
     exit;
 }
 
-// Change the e-mail so the person can register again later
 $deletedEmail = "deleted-" . $id . "-" . bin2hex(random_bytes(4)) . "@deleted.local";
 
 $stmt = mysqli_prepare($conn, "UPDATE users SET status = 'inactive', email_address = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?");

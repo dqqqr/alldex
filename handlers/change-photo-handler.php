@@ -1,7 +1,5 @@
 <?php
 
-// Change profile photo: JPG/PNG only, max 2 MB, random file name, image is re-created with GD.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",
@@ -48,7 +46,6 @@ if($photo["size"] > 2 * 1024 * 1024){
     exit;
 }
 
-// Check the real content of the file, not only the extension
 $photoExt = strtolower(pathinfo($photo["name"], PATHINFO_EXTENSION));
 $photoMime = mime_content_type($photo["tmp_name"]);
 
@@ -61,7 +58,6 @@ if(!in_array($photoExt, ["png", "jpg", "jpeg"]) || !in_array($photoMime, ["image
 $storedName = bin2hex(random_bytes(16)) . ($photoMime === "image/png" ? ".png" : ".jpg");
 $target = __DIR__ . "/../files/avatars/" . $storedName;
 
-// Re-create the image with GD, this removes any code hidden inside the file
 if($photoMime === "image/png"){
     $image = imagecreatefrompng($photo["tmp_name"]);
     imagesavealpha($image, true);
@@ -83,7 +79,6 @@ $stmt = mysqli_prepare($conn, "UPDATE users SET profile_photo_path = ?, updated_
 mysqli_stmt_bind_param($stmt, "si", $photoPath, $user["id"]);
 mysqli_stmt_execute($stmt);
 
-// Delete the old photo
 if(!empty($user["profile_photo_path"]) && preg_match("#^/files/avatars/[a-f0-9]{32}\.(jpg|png)$#", $user["profile_photo_path"])){
     @unlink(__DIR__ . "/.." . $user["profile_photo_path"]);
 }

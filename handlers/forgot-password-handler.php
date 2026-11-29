@@ -1,7 +1,5 @@
 <?php
 
-// Send a password reset link. The same message is shown whether the e-mail exists or not.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",
@@ -56,7 +54,6 @@ if(!$user){
     exit;
 }
 
-// Max 1 reset e-mail per minute for the same user
 $stmt = mysqli_prepare($conn, "SELECT id FROM password_resets WHERE user_id = ? AND created_at > NOW() - INTERVAL 60 SECOND");
 mysqli_stmt_bind_param($stmt, "i", $user["id"]);
 mysqli_stmt_execute($stmt);
@@ -67,12 +64,10 @@ if(mysqli_num_rows(mysqli_stmt_get_result($stmt)) > 0){
     exit;
 }
 
-// Old links stop working when a new one is requested
 $stmt = mysqli_prepare($conn, "UPDATE password_resets SET used_at = NOW() WHERE user_id = ? AND used_at IS NULL");
 mysqli_stmt_bind_param($stmt, "i", $user["id"]);
 mysqli_stmt_execute($stmt);
 
-// The token goes to the e-mail, only its hash goes to the database. Valid for 30 minutes.
 $token = bin2hex(random_bytes(32));
 $tokenHash = hash("sha256", $token);
 $ip = $_SERVER["REMOTE_ADDR"];
@@ -81,7 +76,6 @@ $stmt = mysqli_prepare($conn, "INSERT INTO password_resets (user_id, token_hash,
 mysqli_stmt_bind_param($stmt, "iss", $user["id"], $tokenHash, $ip);
 mysqli_stmt_execute($stmt);
 
-// Fixed base URL, never built from the Host header
 $link = "http://localhost:8000/reset-password.php?token=" . $token;
 
 $body = "<p>Hello " . htmlspecialchars($user["full_name"]) . ",</p>"
@@ -89,7 +83,6 @@ $body = "<p>Hello " . htmlspecialchars($user["full_name"]) . ",</p>"
     . "<p><a href=\"" . $link . "\" style=\"display:inline-block;padding:10px 16px;background:#fbae17;color:#333333;border-radius:8px;text-decoration:none\">Reset Password</a></p>"
     . "<p>If you did not ask for this, ignore this e-mail.</p>";
 
-// false = save the e-mail in storage/mail-outbox (for demo). true = send with Gmail SMTP.
 $sendRealEmail = false;
 
 if(!$sendRealEmail){

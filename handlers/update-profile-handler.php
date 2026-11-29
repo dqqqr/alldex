@@ -1,7 +1,5 @@
 <?php
 
-// Update name, phone and address of the logged in user. The user ID comes from the session, not from the form.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",
@@ -60,7 +58,6 @@ $stmt = mysqli_prepare($conn, "UPDATE users SET full_name = ?, phone_number = ?,
 mysqli_stmt_bind_param($stmt, "sssi", $name, $phone, $address, $user["id"]);
 mysqli_stmt_execute($stmt);
 
-// Keep the session in sync so the page shows the new data
 $_SESSION["user"]["full_name"] = $name;
 $_SESSION["user"]["phone_number"] = $phone;
 $_SESSION["user"]["address"] = $address;

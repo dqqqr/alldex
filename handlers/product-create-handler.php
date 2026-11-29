@@ -1,7 +1,5 @@
 <?php
 
-// Admin adds a savings product.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",

@@ -1,14 +1,3 @@
--- Alldex - Database Structure Export
--- Compatible with MySQL 8 / MariaDB 10.4+ (XAMPP)
---
--- Database: `alldex`
---
--- Demo accounts (password / PIN):
---   admin@alldex.id   Admin@1234   (admin)
---   teller@alldex.id  Teller@1234  (teller)
---   budi.santoso@gmail.com  Nasabah@123  PIN 482915 (customer)
---   siti.rahma@gmail.com    Nasabah@123  PIN 730264 (customer)
-
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+07:00";
@@ -26,14 +15,6 @@ DROP TABLE IF EXISTS `transactions`;
 DROP TABLE IF EXISTS `accounts`;
 DROP TABLE IF EXISTS `products`;
 DROP TABLE IF EXISTS `users`;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `users`
--- role   : admin, teller, customer (guest = visitor that is not logged in)
--- status : active, locked (blocked by admin), inactive (deleted / soft delete)
---
 
 CREATE TABLE `users` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -56,12 +37,6 @@ CREATE TABLE `users` (
   UNIQUE KEY `uq_users_email` (`email_address`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- --------------------------------------------------------
-
---
--- Table structure for table `products` (savings products, managed by admin)
---
-
 CREATE TABLE `products` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(100) NOT NULL,
@@ -75,13 +50,6 @@ CREATE TABLE `products` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_products_name` (`name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `accounts` (bank accounts / rekening)
--- Balance uses DECIMAL so there is no floating point rounding error.
---
 
 CREATE TABLE `accounts` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -104,13 +72,6 @@ CREATE TABLE `accounts` (
   CONSTRAINT `chk_accounts_balance` CHECK (`balance` >= 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- --------------------------------------------------------
-
---
--- Table structure for table `transactions`
--- Insert and view only. Financial records are never updated or deleted.
---
-
 CREATE TABLE `transactions` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `reference_no` varchar(20) NOT NULL,
@@ -131,12 +92,6 @@ CREATE TABLE `transactions` (
   CONSTRAINT `chk_transactions_amount` CHECK (`amount` > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- --------------------------------------------------------
-
---
--- Table structure for table `beneficiaries` (saved transfer recipients)
---
-
 CREATE TABLE `beneficiaries` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `user_id` int(11) NOT NULL,
@@ -150,12 +105,6 @@ CREATE TABLE `beneficiaries` (
   CONSTRAINT `fk_beneficiaries_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_beneficiaries_account` FOREIGN KEY (`account_id`) REFERENCES `accounts` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `loans` (loan applications)
---
 
 CREATE TABLE `loans` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -178,13 +127,6 @@ CREATE TABLE `loans` (
   CONSTRAINT `fk_loans_reviewer` FOREIGN KEY (`reviewed_by`) REFERENCES `users` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- --------------------------------------------------------
-
---
--- Table structure for table `password_resets`
--- Only the SHA-256 hash of the token is stored, never the token itself.
---
-
 CREATE TABLE `password_resets` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `user_id` int(11) NOT NULL,
@@ -199,12 +141,6 @@ CREATE TABLE `password_resets` (
   CONSTRAINT `fk_password_resets_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- --------------------------------------------------------
-
---
--- Table structure for table `audit_logs`
---
-
 CREATE TABLE `audit_logs` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `user_id` int(11) DEFAULT NULL,
@@ -218,12 +154,6 @@ CREATE TABLE `audit_logs` (
   KEY `idx_audit_logs_action` (`action`),
   CONSTRAINT `fk_audit_logs_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- --------------------------------------------------------
-
---
--- Seed data
---
 
 INSERT INTO `users` (`id`, `full_name`, `email_address`, `phone_number`, `address`, `password`, `pin_hash`, `role`, `status`) VALUES
 (1, 'Admin Alldex', 'admin@alldex.id', '081200000001', 'Jl. K.H. Syahdan No. 9, Jakarta Barat', '$2y$10$OJj.1qaJHj4RxiwoU/7iuePu4xN0WhmHqWEUSp.N0nIpOSJMcP4ES', NULL, 'admin', 'active'),

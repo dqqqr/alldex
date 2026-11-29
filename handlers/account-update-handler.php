@@ -1,7 +1,5 @@
 <?php
 
-// Teller changes the product or freezes / activates an account. A reason is required.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",
@@ -39,7 +37,6 @@ $productId = (int) ($_POST["product_id"] ?? 0);
 $status = (string) ($_POST["status"] ?? "");
 $reason = trim((string) ($_POST["reason"] ?? ""));
 
-// "closed" is not allowed here, closing has its own handler that checks the balance
 if(!in_array($status, ["active", "frozen"], true)){
     $_SESSION["error"] = "Please choose a valid status.";
     header("Location: /teller/account-edit.php?id=" . $id);

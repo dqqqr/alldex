@@ -1,7 +1,5 @@
 <?php
 
-// Rename a beneficiary. "user_id = ?" makes sure customers can only edit their own data.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",

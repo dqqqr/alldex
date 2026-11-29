@@ -1,7 +1,5 @@
 <?php
 
-// Admin creates a staff account (teller or admin). Customers register by themselves.
-
 session_start([
     "cookie_httponly" => true,
     "cookie_samesite" => "Lax",
