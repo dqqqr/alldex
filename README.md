@@ -111,18 +111,3 @@ libs/PHPMailer/                          PHPMailer for sending e-mail
 | Own account | Admins cannot change their own role or status, or delete themselves |
 | Deleting a user | Only when they have no money left in open accounts; their accounts are closed and pending loans rejected |
 | Deleting a product | Only when no account uses it (otherwise set it inactive) |
-
-## Security (OWASP Top 10:2025)
-
-| OWASP category | What Alldex does | Where |
-|---|---|---|
-| A01 Broken Access Control | Role check at the top of every page and handler. Customer queries always include `AND user_id = ?`, so customers cannot open or change other customers' data (IDOR). CSRF token on every POST form, logout included | every page, `handlers/` |
-| A02 Security Misconfiguration | Internal folders (`database/`, `libs/`, `storage/`), `.sql`, `.md` and dot files return 404; no directory listing. PHP cannot run inside `files/`. Session cookie is HttpOnly + SameSite=Lax with strict mode | `.htaccess`, `files/.htaccess`, `router.php` |
-| A03 Software Supply Chain Failures | Tailwind CSS, Font Awesome and PHPMailer are stored in the project instead of loaded from a CDN (only the Inter font comes from Google Fonts) | `assets/`, `libs/` |
-| A04 Cryptographic Failures | Passwords and PINs hashed with `password_hash()` (bcrypt). Reset tokens are 32 random bytes; only their SHA-256 hash is stored | `handlers/register-handler.php`, `handlers/forgot-password-handler.php` |
-| A05 Injection | Prepared statements for every query (SQL injection). `htmlspecialchars()` on every output (XSS). Strict input validation (digits only for amounts, account numbers and PINs) | everywhere |
-| A06 Insecure Design | Transfers and cash use a database transaction with `SELECT ... FOR UPDATE`, and the balance check is inside the `UPDATE` (no double spending). PIN for every transfer, plus per-transfer and daily limits (see Business rules). Transactions get a reference number and are never edited or deleted | `handlers/transfer-handler.php`, `handlers/cash-handler.php` |
-| A07 Authentication Failures | Login lockout after 5 wrong passwords, PIN block after 3 wrong PINs. Strong password and PIN rules. `session_regenerate_id()` after login. Same error message for unknown e-mail and wrong password, and the forgot-password page never says whether an e-mail exists. Reset links expire, work once, and are rate limited | `handlers/login-handler.php`, `handlers/transfer-handler.php`, `handlers/forgot-password-handler.php`, `handlers/reset-password-handler.php` |
-| A08 Software or Data Integrity Failures | Photo upload checks the extension, real MIME type and image content, then re-creates the image with GD (removes hidden code) and saves it under a random name | `handlers/change-photo-handler.php` |
-| A09 Security Logging & Alerting Failures | Audit log for logins (success, failure, lockout), PIN blocks, transfers, cash deposits / withdrawals, loan reviews, opening and editing accounts, and user management, viewable by admins. Details are capped at 255 characters | `admin/audit-logs.php`, `handlers/` |
-| A10 Mishandling of Exceptional Conditions | Database connection errors show a generic message; the real error goes to the PHP error log. Balance changes, closing accounts, loan edits / reviews and reset tokens check the number of changed rows before reporting success. Array values in request input are ignored (a tampered `field[]=x` is treated as empty). Text inputs are length-checked against the database column sizes | every page and handler |
