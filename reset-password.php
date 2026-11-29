@@ -6,6 +6,8 @@ session_start([
     "use_strict_mode" => true,
 ]);
 
+$_GET = array_map(fn($value) => is_string($value) ? $value : "", $_GET);
+
 if(isset($_SESSION["user"])){
     header("Location: /dashboard.php");
     exit;

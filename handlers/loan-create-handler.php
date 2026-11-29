@@ -6,6 +6,8 @@ session_start([
     "use_strict_mode" => true,
 ]);
 
+$_POST = array_map(fn($value) => is_string($value) ? $value : "", $_POST);
+
 if($_SERVER["REQUEST_METHOD"] !== "POST"){
     header("Location: /customer/loans.php");
     exit;
