@@ -24,7 +24,6 @@ if(!hash_equals($_SESSION["csrf_token"] ?? "", (string) ($_POST["csrf_token"] ??
 
 $user = $_SESSION["user"];
 
-// PHP 8.1+ throws an exception when the connection fails, so catch it instead of checking for false
 try {
     $conn = mysqli_connect("localhost", "root", "", "alldex");
 } catch (mysqli_sql_exception $ex) {
@@ -67,7 +66,6 @@ $stmt = mysqli_prepare($conn, "UPDATE accounts SET status = 'closed', closed_at 
 mysqli_stmt_bind_param($stmt, "i", $id);
 mysqli_stmt_execute($stmt);
 
-// Pending loans of a deleted user can never be paid out, so reject them instead of leaving them in the teller queue
 $stmt = mysqli_prepare($conn, "UPDATE loans SET status = 'rejected', reviewed_by = ?, review_note = 'Customer account was deleted', reviewed_at = NOW(), updated_at = CURRENT_TIMESTAMP WHERE user_id = ? AND status = 'pending'");
 mysqli_stmt_bind_param($stmt, "ii", $user["id"], $id);
 mysqli_stmt_execute($stmt);

@@ -18,7 +18,6 @@ if(empty($_SESSION["csrf_token"])){
 $old = $_SESSION["old"] ?? [];
 unset($_SESSION["old"]);
 
-// PHP 8.1+ throws an exception when the connection fails, so catch it instead of checking for false
 try {
     $conn = mysqli_connect("localhost", "root", "", "alldex");
 } catch (mysqli_sql_exception $ex) {
