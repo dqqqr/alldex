@@ -70,7 +70,7 @@ $stmt = mysqli_prepare($conn, "UPDATE loans SET status = 'rejected', reviewed_by
 mysqli_stmt_bind_param($stmt, "ii", $user["id"], $id);
 mysqli_stmt_execute($stmt);
 
-$details = $target["email_address"];
+$details = mb_substr($target["email_address"], 0, 255);
 $ip = $_SERVER["REMOTE_ADDR"];
 $stmt = mysqli_prepare($conn, "INSERT INTO audit_logs (user_id, action, details, ip_address) VALUES (?, 'user_deleted', ?, ?)");
 mysqli_stmt_bind_param($stmt, "iss", $user["id"], $details, $ip);

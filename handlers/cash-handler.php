@@ -56,6 +56,12 @@ if(!preg_match("/^[1-9][0-9]{0,11}$/", $amount) || $amount > 100000000){
     exit;
 }
 
+if(mb_strlen($description) > 100){
+    $_SESSION["error"] = "Note must be at most 100 characters.";
+    header("Location: /teller/cash.php");
+    exit;
+}
+
 if($description === ""){
     $description = $type === "deposit" ? "Cash deposit at teller" : "Cash withdrawal at teller";
 }

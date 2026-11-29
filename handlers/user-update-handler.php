@@ -90,7 +90,7 @@ if($status === "active"){
     mysqli_stmt_execute($stmt);
 }
 
-$details = $target["email_address"] . " role " . $role . ", status " . $status;
+$details = mb_substr($target["email_address"] . " role " . $role . ", status " . $status, 0, 255);
 $ip = $_SERVER["REMOTE_ADDR"];
 $stmt = mysqli_prepare($conn, "INSERT INTO audit_logs (user_id, action, details, ip_address) VALUES (?, 'user_updated', ?, ?)");
 mysqli_stmt_bind_param($stmt, "iss", $user["id"], $details, $ip);

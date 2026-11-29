@@ -85,7 +85,7 @@ $stmt = mysqli_prepare($conn, "INSERT INTO users (full_name, email_address, phon
 mysqli_stmt_bind_param($stmt, "sssss", $name, $email, $phone, $hashedPassword, $role);
 mysqli_stmt_execute($stmt);
 
-$details = ucfirst($role) . " " . $email;
+$details = mb_substr(ucfirst($role) . " " . $email, 0, 255);
 $ip = $_SERVER["REMOTE_ADDR"];
 $stmt = mysqli_prepare($conn, "INSERT INTO audit_logs (user_id, action, details, ip_address) VALUES (?, 'user_created', ?, ?)");
 mysqli_stmt_bind_param($stmt, "iss", $user["id"], $details, $ip);

@@ -46,7 +46,7 @@ mysqli_stmt_execute($stmt);
 $user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 
 if(!$user){
-    $details = "Unknown e-mail: " . $email;
+    $details = mb_substr("Unknown e-mail: " . $email, 0, 255);
     $stmt = mysqli_prepare($conn, "INSERT INTO audit_logs (user_id, action, details, ip_address) VALUES (NULL, 'login_failed', ?, ?)");
     mysqli_stmt_bind_param($stmt, "ss", $details, $ip);
     mysqli_stmt_execute($stmt);
