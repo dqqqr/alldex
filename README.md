@@ -23,18 +23,22 @@ Native PHP 8 + MySQL (mysqli prepared statements), Tailwind CSS and Font Awesome
 
 ## How to run (XAMPP)
 
-Requirements: PHP 8.1 or newer with the `mysqli` and `gd` extensions (both come with XAMPP), and MySQL / MariaDB.
-
-1. Start MySQL in the XAMPP Control Panel.
-2. In phpMyAdmin, create a database named `alldex`, then Import `database/alldex.sql` into it.
-3. Start the web server. Pick one:
-   - **PHP built-in server** (easiest): open a terminal in this folder and run
-     ```
-     C:\xampp\php\php.exe -S localhost:8000 router.php
-     ```
-     then open http://localhost:8000
-   - **Apache**: point Apache's `DocumentRoot` at this folder and open http://localhost
-
+Requirements: XAMPP (PHP 8.1 or newer)
+ 
+1. Copy the alldex folder to C:\xampp\htdocs, so the path becomes C:\xampp\htdocs\alldex.
+2. Open the XAMPP Control Panel.
+3. Open the Apache (httpd.conf) from the Config button next to Apache on the XAMPP Control Panel.
+4. Search for 'DocumentRoot'.
+5. Replace DocumentRoot "C:/xampp/htdocs" and <Directory "C:/xampp/htdocs"> with DocumentRoot "C:/xampp/htdocs/alldex" and <Directory "C:/xampp/htdocs/alldex">, then save the file.
+6. Open the PHP (php.ini) from the Config button next to Apache, make sure extension=gd, extension=fileinfo and extension=mysqli do not start with ';', then save the file.
+7. Start the Apache by clicking the Start button on XAMPP Control Panel.
+8. Start the MySQL by clicking the Start button on XAMPP Control Panel.
+9. Click Admin on the right of the Start MySQL button, and the browser will open phpMyAdmin.
+10. Click the Import tab, choose the file alldex/database/alldex.sql, then click Import. The alldex database and all of its tables will be created.
+11. Click Admin on the right of the Start Apache button, and the browser will open the Alldex website.
+12. And Alldex is ready to use.
+ 
+Note: reset password e-mails are saved as HTML files in alldex/storage/mail-outbox. Open the newest file and click the link inside it.
 The pages use links that start from the site root (for example `/assets/...`), so the app must be served at the root of the site, not from a subfolder like `http://localhost/alldex/`.
 
 ## Forgot password e-mail
